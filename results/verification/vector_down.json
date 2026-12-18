@@ -1,0 +1,68 @@
+{
+  "events": [
+    {
+      "event": "request.started",
+      "data": {
+        "request_id": "req_6896231a9842",
+        "status": "running",
+        "config_version": "test-1"
+      }
+    },
+    {
+      "event": "error",
+      "data": {
+        "error": "vector_store",
+        "message": "векторное хранилище или PostgreSQL недоступны"
+      }
+    },
+    {
+      "event": "request.completed",
+      "data": {
+        "request_id": "req_6896231a9842",
+        "status": "failed",
+        "ttft_ms": null,
+        "total_ms": 11,
+        "proposal_id": null,
+        "config_version": "test-1"
+      }
+    }
+  ],
+  "response": {},
+  "trace": {
+    "request": {
+      "request_id": "req_6896231a9842",
+      "namespace": "faults-ea2b35ac",
+      "conversation_id": "faults-ea2b35ac:alice:vector_down",
+      "user_id": "alice",
+      "idempotency_key": null,
+      "body_hash": "7096dbb6558354e734fcbe07f35b63f27e0d10486188b13b7cb3e90cc3017f8d",
+      "status": "failed",
+      "config_version": "test-1",
+      "prompt_version": "v1",
+      "index_version": null,
+      "error": "векторное хранилище или PostgreSQL недоступны",
+      "answer": null,
+      "ttft_ms": null,
+      "total_ms": 9,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "llm_calls": 0,
+      "cost_usd": 0.0,
+      "cost_estimated": true,
+      "provider": "unavailable",
+      "model": "fake-extractive",
+      "created_at": "2026-12-12T12:22:52.628664+00:00",
+      "finished_at": "2026-12-12T12:22:52.634475+00:00"
+    },
+    "spans": [
+      {
+        "name": "persist",
+        "duration_ms": 3,
+        "attributes": {
+          "status": "failed",
+          "partial": false
+        }
+      }
+    ]
+  }
+}

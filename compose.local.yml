@@ -1,0 +1,56 @@
+services:
+  llm:
+    image: vllm/vllm-openai:v0.33.0@sha256:d825baf9ce4b1b6bfc5ecc7b79880c7e6748c65a72d697ce3d47607aafa84c6e
+    profiles: [local-model]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ipc: host
+    environment:
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+      VLLM_NO_USAGE_STATS: "1"
+    command:
+      - --model
+      - Qwen/Qwen3-4B-Instruct-2507-FP8
+      - --revision
+      - 8591804019c8b22094c3b5b4454e0edc05dffc98
+      - --max-model-len
+      - "12288"
+      - --max-num-seqs
+      - "8"
+      - --gpu-memory-utilization
+      - "0.80"
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - hermes
+      - --generation-config
+      - vllm
+      - --seed
+      - "42"
+      - --disable-log-requests
+    volumes:
+      - model_cache:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "/usr/bin/curl", "--max-time", "3", "--fail", "--silent", "http://127.0.0.1:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 180
+
+  agent:
+    environment:
+      LLM_API_KEY: local-vllm
+      LLM_BASE_URL: http://llm:8000/v1
+      LLM_MODEL: Qwen/Qwen3-4B-Instruct-2507-FP8
+      LLM_MODEL_REVISION: 8591804019c8b22094c3b5b4454e0edc05dffc98
+      LLM_BACKEND: local-vllm
+    depends_on:
+      llm:
+        condition: service_healthy
+
+volumes:
+  model_cache:
+    name: nimbusdesk_hw3_hf

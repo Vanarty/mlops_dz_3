@@ -1,0 +1,4 @@
+provider: auto
+model: gpt-4o-mini
+seed: 42
+timeout_s: 45

@@ -1,0 +1,14 @@
+Runtime versions and final health
+29.8.1
+5.5.1
+app: ok
+postgres: ok
+domain: ok
+config: candidate-2
+llm: ok
+domain_http: ok
+16.16 (Debian 16.16-1.pgdg13+1)
+1.0.0
+Python 3.11.18
+name, memory.total [MiB], memory.used [MiB], driver_version
+NVIDIA GeForce RTX 5080 Laptop GPU, 16303 MiB, 12864 MiB, 617.14

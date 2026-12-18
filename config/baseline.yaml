@@ -1,0 +1,7 @@
+defaults:
+  - common
+  - llm: auto
+  - retrieval: vector
+  - _self_
+
+config_version: baseline-2

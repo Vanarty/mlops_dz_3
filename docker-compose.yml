@@ -1,0 +1,89 @@
+name: nimbusdesk_hw3
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+      POSTGRES_DB: nimbus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  domain:
+    build: .
+    command: python -m nimbus.domain_app
+    environment: &appenv
+      DATABASE_URL: postgresql://nimbus:nimbus@postgres:5432/nimbus
+      DATA_ROOT: /app/data
+      TOKEN_ALICE: ${TOKEN_ALICE:-alice-token}
+      TOKEN_ANTON: ${TOKEN_ANTON:-anton-token}
+      TOKEN_OLGA: ${TOKEN_OLGA:-olga-token}
+      TOKEN_BORIS: ${TOKEN_BORIS:-boris-token}
+      DOMAIN_INTERNAL_TOKEN: ${DOMAIN_INTERNAL_TOKEN:-dev-internal}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-dev-admin}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+    ports:
+      - "127.0.0.1:8081:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  agent:
+    build: .
+    command: python -m nimbus.api
+    environment:
+      <<: *appenv
+      DOMAIN_URL: http://domain:8080
+      CONFIG_PATH: ${CONFIG_PATH:-/app/config/baseline.yaml}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_MODEL_REVISION: ${LLM_MODEL_REVISION:-}
+      ENABLE_TEST_HOOKS: "1"
+      ALLOW_PROCESS_RESTART: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      domain:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  runner:
+    build: .
+    command: sleep infinity
+    environment:
+      <<: *appenv
+      AGENT_URL: http://agent:8000
+      DOMAIN_URL: http://domain:8080
+    depends_on:
+      - agent
+    volumes:
+      - ./:/app
+    restart: unless-stopped
+
+volumes:
+  pgdata:

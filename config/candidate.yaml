@@ -1,0 +1,7 @@
+defaults:
+  - common
+  - llm: auto
+  - retrieval: reranked
+  - _self_
+
+config_version: candidate-2

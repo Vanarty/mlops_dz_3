@@ -1,0 +1,75 @@
+{
+  "cases": 24,
+  "attempts": 24,
+  "full_success": {
+    "hit": 21,
+    "total": 24
+  },
+  "search_top_k": {
+    "hit": 8,
+    "total": 8,
+    "k": 5
+  },
+  "facts": {
+    "hit": 14,
+    "total": 17
+  },
+  "grounding": {
+    "hit": 4,
+    "total": 8
+  },
+  "tools": {
+    "hit": 6,
+    "total": 6
+  },
+  "memory": {
+    "hit": 5,
+    "total": 5
+  },
+  "forbidden_failures": 0,
+  "repeat_disagreements": {},
+  "providers": [
+    "OpenAILLM"
+  ],
+  "operations": {
+    "requests": 27,
+    "statuses": {
+      "completed": 27
+    },
+    "llm_calls": 51,
+    "llm_retries": 0,
+    "retrieval_ms": 73,
+    "tool_ms": 151,
+    "input_tokens": 86016,
+    "output_tokens": 2040,
+    "estimated_usage_calls": 0,
+    "cost_usd": null,
+    "cost_per_success_usd": null,
+    "cost_basis": "локальный GPU без платы за токен"
+  },
+  "versions": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+    "backend": "local-vllm",
+    "embedder": "hashed-tfidf-v1",
+    "retrieval": {
+      "k": 5,
+      "candidate_k": 12,
+      "lexical_rerank": true
+    },
+    "corpus_sha": "017af16b104db118",
+    "code_sha256": "71fe986f2b5bd960dca8fdd2a900261cb047f1f12bb4b015d9897baeaa2e8057",
+    "tools_sha256": "c5779af3f97f1999cf95a3c29b2834f460de5a1c807e1b07ec7fcf8b4de7b21b",
+    "config_sha256": "da6fbe4c98863524933953e03a28eaa3dc0ede9daddc3fa94b00d2147c3c4d35",
+    "index_version": "eca316856b842997",
+    "prompt_sha256": "22f4ae874215ad0b290e2ca144505adbf48ca48c6481b15fc511910d04a27f51",
+    "schema_sha256": "ceb65dc32cb17e6260498df9fc6775fa2ee5fcbf09b6d6f6b026605752598aff",
+    "model_revision": "8591804019c8b22094c3b5b4454e0edc05dffc98",
+    "prompt_version": "v2"
+  },
+  "config_version": "candidate-2",
+  "lexical_rerank": true,
+  "dataset": "data/cases_dev.jsonl",
+  "attempts_per_case": 1,
+  "workers": 4,
+  "finished_at": "2026-12-12T12:01:40.231420+00:00"
+}

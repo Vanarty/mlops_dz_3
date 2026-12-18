@@ -1,0 +1,30 @@
+prompt_version: v2
+prompt_path: prompts/system_${prompt_version}.md
+llm:
+  temperature: 0
+  max_output_tokens: 700
+  max_retries: 2
+retrieval:
+  k: 5
+embedder:
+  name: hashed-tfidf-v1
+  dims: 384
+budgets:
+  max_agent_steps: 6
+  max_tool_calls: 8
+  max_identical_repeats: 2
+  deadline_s: 50
+  max_input_chars: 14000
+  max_output_tokens: 700
+  max_concurrency: 4
+  queue_timeout_s: 20
+memory:
+  k: 4
+pricing:
+  currency: USD
+  input_per_million: 0.15
+  output_per_million: 0.60
+  source: "оценка по публичному тарифу gpt-4o-mini; фактическая цена зависит от провайдера"
+  as_of: "2026-12-05"
+dialog:
+  parallel_policy: reject

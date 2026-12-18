@@ -1,0 +1,27 @@
+Clean Git clone with new project volumes
+c0d5f4893430f1c3f889e75fc4a84145724fd819
+app: ok
+postgres: ok
+domain: ok
+config: baseline-2
+llm: fake
+domain_http: ok
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+seed ok index=eca316856b842997 namespace=live
+27
+3
+seed ok index=eca316856b842997 namespace=live
+27
+3
+...............                                                          [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/starlette/testclient.py:40
+  /usr/local/lib/python3.11/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 1 warning in 3.58s
+Relaunch from the same volume
+27
+3

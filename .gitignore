@@ -1,0 +1,14 @@
+.env
+.venv
+__pycache__/
+.pytest_cache/
+*.pyc
+results/tmp/
+
+*.zip
+*.bundle
+Текстовый документ.txt
+/results/dev/
+/results/eval/
+/results/custom/
+/results/load/

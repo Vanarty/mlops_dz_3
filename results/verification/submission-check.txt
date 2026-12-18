@@ -1,0 +1,42 @@
+Проверка распакованного комплекта NimbusDesk HW3 — 15 декабря 2026 года
+
+Docker Engine 24.0.2, Docker Compose 2.18.1
+Проверка выполнена в отдельном Compose-проекте без публикации портов хоста.
+Функциональный прогон использовал FakeLLM и новый том PostgreSQL.
+
+docker compose config --quiet — OK
+docker compose -f docker-compose.yml -f compose.local.yml --profile local-model config --quiet — OK
+make test с новым томом — 15 passed, 1 warning (Starlette TestClient DeprecationWarning)
+tools/validate_data.py — 27 документов, 22 действующих, 4 пользователя, 48 официальных сценариев.
+
+app: ok
+postgres: ok
+domain: ok
+config: test-1
+llm: fake
+domain_http: ok
+
+Два запуска nimbus.seed оставили 27 фрагментов, 3 начальных обращения и индекс eca316856b842997.
+CLI-запрос о клиенте Linux завершился со статусом completed и ссылкой linux_client v1.
+После docker compose down и повторного запуска агент извлёк «инструкции для Linux».
+В PostgreSQL сохранились четыре завершённые реплики исходного диалога.
+
+scripts/evidence.py faults — 10 проверок, включая разрыв SSE и повтор после потери ответа.
+scripts/evidence.py retry-before-write — 500 -> 200 -> 200 с одним созданным обращением.
+scripts/evidence.py index — переход upload_limits v2 -> v3 и восстановление исходного индекса.
+scripts/evidence.py switch — baseline-2 -> candidate-2 -> baseline-2 с сохранением истории и памяти.
+scripts/eval_runner.py, cases_retry.jsonl, FakeLLM — custom-13 и custom-14 прошли, 2/2.
+
+Фактические SHA-256 в распакованном комплекте
+code_sha256       b78444fb9840e62f087695d9132d8c7634ceeca1d8225d3c0376abe90e9d0a38
+baseline-2 config f77ac54fdae79df8752108e1a830e8ac5b05172ae300f7487d0fddb1172e816e
+candidate-2 config c9849eacc503ca7498e67a3fcdc151b482fa3d3b191f0d0712581f9b1415b142
+test-1 config     d265e005b04e561659a3b9a114dc469fddb2fd51842f309822d6d25a147c2045
+prompt v2         2ded73f495c33a707cd4a4cb9278df2298bb44a498aaedd9f1d1dc09cc2a225d
+
+При проверке профилей использовалась нормализация пути системного промпта с .txt на .md.
+Baseline и candidate после нормализации совпали с настройками исходного эксперимента.
+
+Парные результаты Qwen и нагрузочные замеры хранятся в results/llm/.
+Итоговый эксперимент выполнен на RTX 5080 Laptop GPU с 16 ГиБ VRAM.
+Машина проверки комплекта оснащена GPU с 6 ГиБ VRAM. Для локальной Qwen проверена конфигурация Compose.
